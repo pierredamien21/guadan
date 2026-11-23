@@ -4,3 +4,6 @@ idee.txt
 # Sorties de build et fichiers locaux
 build/
 .env
+
+# Caches Python
+__pycache__/
