@@ -115,6 +115,10 @@ guadan lui-même, corrigée depuis : [docs/demo-projets.md](docs/demo-projets.md
 [Plan](docs/plan.md) · [Décisions](docs/decisions.md) · [Suivi](SUIVI.md) · [Journal](JOURNAL.md) ·
 [Recherche](docs/research/)
 
+## Licence
+
+MIT : voir [LICENSE](LICENSE).
+
 ## Remerciements
 
 Les bugs de l'évaluation viennent de [BugsC++](https://github.com/Suresoft-GLaDOS/bugscpp) et

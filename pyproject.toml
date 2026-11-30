@@ -3,6 +3,7 @@ name = "guadan"
 version = "0.1.0"
 description = "Diagnostic prouvé de dépôts C/C++ CMake"
 requires-python = ">=3.10"
+license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
