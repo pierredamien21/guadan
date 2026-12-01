@@ -1,6 +1,7 @@
 <!doctype html>
-<!-- Gabarit de l'image de partage (1200 x 627), rendu en site/img/partage.png par Edge sans interface :
-     msedge --headless=new --window-size=1200,627 --screenshot=site/img/partage.png outils/partage.html -->
+<!-- Gabarit de l'image de partage (1200 x 627), rendu par Edge sans interface ; « ?en » pour l'anglais :
+     msedge --headless=new --window-size=1200,627 --screenshot=site/img/partage.png outils/partage.html
+     msedge --headless=new --window-size=1200,627 --screenshot=site/img/partage-en.png "outils/partage.html?en" -->
 <html lang="fr"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -18,4 +19,13 @@
   <div class="marque">guadan</div>
   <div class="phrase"><span>Prouvé</span><span class="bande"><img src="../site/img/muparser-ubsan.png" alt=""></span><span>ou rien.</span></div>
   <div class="pied"><span>Diagnostic prouvé de dépôts C/C++</span><span>pierredamien21.github.io/guadan</span></div>
-</div></body></html>
+</div>
+<script>
+  if (location.search === "?en") {
+    document.documentElement.lang = "en";
+    const [debut, , fin] = document.querySelectorAll(".phrase > span");
+    debut.textContent = "Proven"; fin.textContent = "or nothing.";
+    document.querySelector(".pied span").textContent = "Proven diagnostics for C/C++ repositories";
+    document.querySelector(".pied span:last-child").textContent = "pierredamien21.github.io/guadan/en";
+  }
+</script></body></html>

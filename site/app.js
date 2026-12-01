@@ -104,8 +104,16 @@ const noms = [...document.querySelectorAll("#liste-alertes .a")];
 let k = 0;
 if (!reduit && noms.length) setInterval(() => { noms[k].classList.remove("vif"); k = (k + 1) % noms.length; noms[k].classList.add("vif"); }, 2000);
 
-// moins d'animations demandé : la boucle reste sur son image d'attente
-if (reduit) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+// une seule boucle jouée : celle que la largeur d'écran affiche (style.css), aucune si moins d'animations
+const etroit = matchMedia("(max-width: 700px)");
+function majBoucles() {
+  document.querySelectorAll(".rejeu video").forEach((v) => {
+    if (!reduit && getComputedStyle(v).display !== "none") v.play().catch(() => {}); else v.pause();
+  });
+}
+document.querySelectorAll(".rejeu video").forEach((v) => v.removeAttribute("autoplay"));
+etroit.addEventListener("change", majBoucles);
+majBoucles();
 
 document.documentElement.classList.add("anim");
 const obs = new IntersectionObserver((entrees) => entrees.forEach((en) => {

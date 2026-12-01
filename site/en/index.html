@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://pierredamien21.github.io/guadan/en/">
 <meta property="og:title" content="guadan — Proven or nothing">
 <meta property="og:description" content="An open-source tool that builds a C/C++ repository under sanitizers, tests it, fuzzes it, and only calls proven what it saw happen.">
-<meta property="og:image" content="https://pierredamien21.github.io/guadan/img/partage.png">
+<meta property="og:image" content="https://pierredamien21.github.io/guadan/img/partage-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Proven or nothing: a real guadan report in place of a word">
@@ -154,7 +154,9 @@ cppcheck, clang-tidy                     38 alerts
     <li><b>yaml-cpp</b> <span>one logic bug, proven by the project's own tests</span></li>
   </ol>
   <figure class="rejeu entree">
-    <video src="../img/rejeu.mp4" poster="../img/rejeu.jpg" width="1158" height="430" autoplay muted loop playsinline controls
+    <video class="large" src="../img/rejeu.mp4" poster="../img/rejeu.jpg" width="1158" height="430" autoplay muted loop playsinline controls
+      aria-label="Terminal: the reproduction command from the muparser report, run again, prints the same UBSan error in muParserBytecode.cpp line 159"></video>
+    <video class="etroit" src="../img/rejeu-etroit.mp4" poster="../img/rejeu-etroit.jpg" width="590" height="646" autoplay muted loop playsinline controls
       aria-label="Terminal: the reproduction command from the muparser report, run again, prints the same UBSan error in muParserBytecode.cpp line 159"></video>
     <figcaption>The command written in the report, run again as is: same error, same line. Real recording, not sped up.</figcaption>
   </figure>
@@ -178,7 +180,7 @@ cppcheck, clang-tidy                     38 alerts
       alt="guadan report for the debordement-tas example: heap-buffer-overflow proven in texte.cpp, line 8">
   </div>
   <div class="rangee">
-    <div class="texte entree"><h3>Old projects build.</h3>
+    <div class="texte entree"><h3>Old projects still build.</h3>
       <p>The project's -Werror is neutralised, and build failures are repaired: a missing zlib, the register
         keyword refused by C++17. Each repair is validated, tried, then written into the report.</p></div>
     <img class="r11 entree" src="../img/rapport-reparation.png" width="900" height="900" loading="lazy"
