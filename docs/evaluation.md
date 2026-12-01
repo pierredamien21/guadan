@@ -95,6 +95,11 @@ OpenMP, et il est corrigé dans la version actuelle (`430ce5c`). Le premier harn
 bouchonnait des fonctions d'OpenMP : d'où la règle D-14, qui refuse tout harnais redéfinissant un
 symbole.
 
+Nouvelle exécution le 2026-12-01 (celle de la vidéo, `video/enregistrer.sh`) : le fuzzing trouve le
+même défaut sur l'opérateur voisin, `muParserBytecode.cpp:159` (entrée `0||5e55`, 51 995 exécutions,
+38 alertes, aucune sur les lignes 158 et 159) ; le même harnais sur `430ce5c` ne prouve rien en
+103 963 exécutions.
+
 Test préalable (étape 0, `experiences/etape0/`) : sur 6 alertes, Groq n'a produit aucune fausse
 preuve et a écarté 5 fausses alertes avec une raison juste, mais il a déclaré la vraie faille d'ARVO
 25402 impossible à déclencher. D'où D-10 : le LLM outille, il ne prouve pas.

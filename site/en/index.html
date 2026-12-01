@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>guadan — proven diagnostics for C/C++ repositories</title>
+<meta name="description" content="guadan builds a C/C++ CMake repository under AddressSanitizer and UBSan, tests it, fuzzes it, and only calls proven what it saw happen, with the command to see it again.">
+<link rel="alternate" hreflang="fr" href="https://pierredamien21.github.io/guadan/">
+<link rel="alternate" hreflang="en" href="https://pierredamien21.github.io/guadan/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pierredamien21.github.io/guadan/en/">
+<meta property="og:title" content="guadan — Proven or nothing">
+<meta property="og:description" content="An open-source tool that builds a C/C++ repository under sanitizers, tests it, fuzzes it, and only calls proven what it saw happen.">
+<meta property="og:image" content="https://pierredamien21.github.io/guadan/img/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Proven or nothing: a real guadan report in place of a word">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="barre">
+  <a class="marque" href="#haut">guadan</a>
+  <nav aria-label="Main navigation">
+    <a href="#essayer">Try</a>
+    <a href="#etapes">How it works</a>
+    <a href="#resultats">Results</a>
+    <a href="#rapports">Reports</a>
+    <a href="https://github.com/pierredamien21/guadan">GitHub</a>
+    <a href="../" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</header>
+
+<main id="haut">
+
+<section class="hero" aria-labelledby="titre">
+  <h1 id="titre" class="phrase">
+    <span>Proven</span>
+    <span class="bande obturateur"><img src="../img/muparser-ubsan.png" width="900" height="180"
+      alt="Excerpt of a guadan report: undefined behaviour proven in muParserBytecode.cpp, line 159"></span>
+    <span>or nothing.</span>
+  </h1>
+  <a class="bouton" href="https://github.com/pierredamien21/guadan">See the code on GitHub</a>
+  <p class="appui">guadan builds your C/C++ repository under sanitizers, tests it, fuzzes it, and only calls
+    proven what it saw happen, with the command to see it again.</p>
+</section>
+
+<section class="vitrine" id="essayer" aria-labelledby="t-vitrine">
+  <h2 id="t-vitrine" class="entree">Type what the fuzzer typed.</h2>
+  <div class="saisie entree" data-ui>
+    <label class="cache" for="expr">muparser expression</label>
+    <input id="expr" class="ligne" value="0||5e55" spellcheck="false" autocomplete="off" maxlength="40">
+  </div>
+  <div class="reponse entree" data-ui aria-live="polite">
+    <p class="verdict" id="verdict">Undefined behaviour: UBSan stops muparser.</p>
+    <pre><code id="sortie">muParserBytecode.cpp:159:35: runtime error: 5e+55 is outside the range of representable values of type 'int'</code></pre>
+    <p class="note" id="note">muparser 9e28c71 folds <code>x || y</code> as <code>(int)x || (int)y</code>. <code>0||5e55</code> is the exact input guadan's fuzzing found; since fixed upstream (430ce5c).</p>
+  </div>
+  <div class="exemples entree">
+    <button type="button" data-expr="0||5e55">0||5e55</button>
+    <button type="button" data-expr="88e8&amp;&amp;2">88e8&amp;&amp;2</button>
+    <button type="button" data-expr="3&amp;&amp;4">3&amp;&amp;4</button>
+    <button type="button" data-expr="-5e9||1">-5e9||1</button>
+    <button type="button" data-expr="1+2*3">1+2*3</button>
+  </div>
+  <p class="regle entree">Computed in your browser with the C++ rule muparser broke: a floating-point number
+    converted to <code>int</code> must fit between −2,147,483,648 and 2,147,483,647.</p>
+</section>
+
+<section class="bruit" aria-labelledby="t-bruit">
+  <h2 id="t-bruit" class="entree">Thirty-eight alerts, and the flaw elsewhere.</h2>
+  <p class="liste entree" id="liste-alertes">On this version of muparser, cppcheck and clang-tidy reported:
+    <span class="a">dangerousTypeCast</span>, <span class="a">shiftTooManyBitsSigned</span>, <span class="a">funcArgOrderDifferent</span>,
+    <span class="a">invalidPrintfArgType_sint</span>, <span class="a">nullPointerOutOfMemory</span> seven times,
+    <span class="a">optin.cplusplus.VirtualCall</span> seven times, <span class="a">narrowing-conversions</span> thirteen times,
+    <span class="a">switch-missing-default-case</span>, <span class="a">unhandled-self-assignment</span>,
+    <span class="a">integer-division</span>, <span class="a">empty-catch</span>, <span class="a">macro-parentheses</span>
+    and a few more: <span class="fin">thirty-eight alerts, none on lines 158 or 159.</span></p>
+</section>
+
+<section class="etapes" id="etapes" aria-labelledby="t-etape">
+  <div class="champ-texte">
+    <h2 id="t-etape" class="clause">First, a copy of the repository.</h2>
+    <p class="detail" id="detail-etape">The repository is copied to a work folder: the original is never modified.</p>
+  </div>
+  <div class="champ-fragment" data-ui>
+    <div class="fragment" data-etape="0">
+      <pre><code>$ python3 -m guadan analyse ./muparser --sortie /tmp/rapport
+guadan: analyse de ./muparser…
+copie : travail/src  (dossiers de build existants ignorés)</code></pre>
+    </div>
+    <div class="fragment" data-etape="1" hidden>
+      <pre><code># phase A — network allowed, for dependencies
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_C_COMPILER=guadan-clang -DCMAKE_CXX_COMPILER=guadan-clang++ \
+  -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-sanitize-recover=undefined -g'
+-- Configuring done</code></pre>
+    </div>
+    <div class="fragment" data-etape="2" hidden>
+      <pre><code># phase B — docker run --network none --cap-drop ALL --memory 4g
+cmake --build build                      [17/17] Linking CXX executable
+ctest --output-junit ctest.xml           1/1 tests passed
+cppcheck, clang-tidy                     38 alerts
+./fuzz/fuzzer -max_total_time=120        #51995 runs
+==UBSan== muParserBytecode.cpp:159:35: runtime error</code></pre>
+    </div>
+    <div class="fragment" data-etape="3" hidden>
+      <div class="carte-rapport">
+        <p class="chiffre-rapport"><b>1</b> proven finding <b>38</b> unproven alerts</p>
+        <p class="titre-constat">5e+55 is outside the range of representable values of type 'int'</p>
+        <p class="lieu">fuzzing · src/muParserBytecode.cpp:159</p>
+        <pre><code>docker run --rm --ulimit=stack=67108864:67108864 -v /tmp/rapport/travail:/travail -w /travail guadan-outils \
+  bash -c 'cd fuzz &amp;&amp; ./fuzzer crash-minimal'</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="curseur">
+    <label class="cache" for="etape">Step</label>
+    <input id="etape" type="range" min="0" max="3" step="1" value="0">
+    <ol class="noms-etapes">
+      <li class="actif">Copy</li><li>Phase A</li><li>Phase B</li><li>Report</li>
+    </ol>
+  </div>
+</section>
+
+<section class="quota" aria-labelledby="t-quota">
+  <h2 id="t-quota" class="entree">How many analyses a day?</h2>
+  <div class="controle entree" data-ui>
+    <label for="jetons">Tokens used by one analysis</label>
+    <input id="jetons" type="range" min="1000" max="25000" step="100" value="15400">
+    <output id="jetons-val" for="jetons">15,400 tokens</output>
+  </div>
+  <p class="figure"><span id="analyses">12</span><span class="unite">analyses a day</span></p>
+  <p class="calcul">200,000 tokens a day (Groq's free tier for gpt-oss-120b) divided by the tokens of one
+    analysis. Measured: 1,157 to repair an old build, 7,294 to fuzz a small parser, 15,366 for muparser with
+    fuzzing and triage. Without a key, guadan runs without limits, without the LLM.</p>
+</section>
+
+<section class="resultats" id="resultats" aria-labelledby="t-resultats">
+  <div class="gauche entree">
+    <h2 id="t-resultats">What guadan proved.</h2>
+    <p class="grand-chiffre"><span>6</span>real bugs, each with its command</p>
+    <p class="mis-de-cote"><b>3,768</b> static alerts set aside as “unproven” on the same projects.</p>
+  </div>
+  <ol class="preuves entree">
+    <li><b>muparser</b> <span>undefined behaviour, found by fuzzing alone in two minutes, since fixed by its authors</span></li>
+    <li><b>cpp-peglib</b> <span>reference bound to a null pointer, caught by UBSan, right in the code the fix changed</span></li>
+    <li><b>yaml-cpp</b> <span>infinite recursion, caught by AddressSanitizer</span></li>
+    <li><b>cpp-peglib</b> <span>two logic bugs, proven by the project's own tests</span></li>
+    <li><b>yaml-cpp</b> <span>one logic bug, proven by the project's own tests</span></li>
+  </ol>
+  <figure class="rejeu entree">
+    <video src="../img/rejeu.mp4" poster="../img/rejeu.jpg" width="1158" height="430" autoplay muted loop playsinline
+      aria-label="Terminal: the reproduction command from the muparser report, run again, prints the same UBSan error in muParserBytecode.cpp line 159"></video>
+    <figcaption>The command written in the report, run again as is: same error, same line. Real recording, not sped up.</figcaption>
+  </figure>
+  <p class="source entree">Real bugs from <a href="https://github.com/Suresoft-GLaDOS/bugscpp">BugsC++</a>, buggy and fixed versions analysed on GitHub's machines; no false proof. <a href="https://github.com/pierredamien21/guadan/blob/main/docs/evaluation.md">Full method and numbers</a> (in French).</p>
+</section>
+
+<section class="promesses" aria-labelledby="t-promesses">
+  <h2 id="t-promesses" class="entree">What guadan promises.</h2>
+  <div class="rangee">
+    <div class="texte entree"><h3>The model never decides.</h3>
+      <p>Only code marks a finding as proven: a failing test, a sanitizer report, a replayed crash. The LLM
+        repairs builds, writes harnesses and triages alerts; it does not judge.</p></div>
+    <img class="r32 entree" src="../img/rapport-alertes.png" width="900" height="600" loading="lazy"
+      alt="guadan report for the alertes example: one alert proven by a test written by the LLM, the others triaged">
+  </div>
+  <div class="rangee">
+    <div class="texte entree"><h3>Analysed code is hostile.</h3>
+      <p>The run phase has no network, no host variables, no Linux capabilities, and limited memory and time.
+        Outputs are escaped in the report, and a harness that redefines a symbol is refused.</p></div>
+    <img class="r32 entree" src="../img/rapport-debordement.png" width="900" height="600" loading="lazy"
+      alt="guadan report for the debordement-tas example: heap-buffer-overflow proven in texte.cpp, line 8">
+  </div>
+  <div class="rangee">
+    <div class="texte entree"><h3>Old projects build.</h3>
+      <p>The project's -Werror is neutralised, and build failures are repaired: a missing zlib, the register
+        keyword refused by C++17. Each repair is validated, tried, then written into the report.</p></div>
+    <img class="r11 entree" src="../img/rapport-reparation.png" width="900" height="900" loading="lazy"
+      alt="guadan report for the vieux-code example: build repaired by -Wno-register, proposed by the LLM">
+  </div>
+  <div class="rangee">
+    <div class="texte entree"><h3>Free from end to end.</h3>
+      <p>Without a key, everything works except the LLM. With Groq's free tier, guadan writes its own
+        harnesses: here a stack overflow found in a parser by fuzzing.</p></div>
+    <img class="r45 entree" src="../img/rapport-fuzzing.png" width="900" height="1125" loading="lazy"
+      alt="guadan report for the parseur-fragile example: stack-buffer-overflow found by fuzzing">
+  </div>
+  <div class="rangee">
+    <div class="texte entree"><h3>Measured on real bugs.</h3>
+      <p id="evaluation">Five real bugs from open-source projects, taken from BugsC++, proven automatically,
+        each with its reproduction command, and without a single false proof. Full method and numbers on
+        GitHub.</p></div>
+    <img class="r32 entree" src="../img/rapport-muparser.png" width="900" height="600" loading="lazy"
+      alt="guadan report for muparser: one proven finding, thirty-eight unproven alerts">
+  </div>
+</section>
+
+<section class="galerie" id="rapports" aria-labelledby="t-galerie">
+  <h2 id="t-galerie" class="entree">Open real reports.</h2>
+  <p class="entree">Produced by guadan, unedited and in French: every proven finding comes with its command and its evidence.</p>
+  <ul class="liste-rapports entree">
+    <li><a href="../rapports/muparser/" hreflang="fr"><span class="nom-rapport">muparser</span><span class="quoi">muparser 9e28c71: undefined behaviour found by fuzzing, 38 unproven alerts</span></a></li>
+    <li><a href="../rapports/parseur-fragile/" hreflang="fr"><span class="nom-rapport">parseur-fragile</span><span class="quoi">Stack overflow found by fuzzing with a harness written by the LLM</span></a></li>
+    <li><a href="../rapports/alertes/" hreflang="fr"><span class="nom-rapport">alertes</span><span class="quoi">Static alert proven by a trigger test, alerts triaged</span></a></li>
+    <li><a href="../rapports/debordement-tas/" hreflang="fr"><span class="nom-rapport">debordement-tas</span><span class="quoi">Heap overflow proven by AddressSanitizer during the project's tests</span></a></li>
+    <li><a href="../rapports/ub-entier/" hreflang="fr"><span class="nom-rapport">ub-entier</span><span class="quoi">Signed integer overflow proven by UBSan</span></a></li>
+    <li><a href="../rapports/vieux-code/" hreflang="fr"><span class="nom-rapport">vieux-code</span><span class="quoi">Old code repaired by the LLM (-Wno-register) before analysis</span></a></li>
+    <li><a href="../rapports/dep-manquante/" hreflang="fr"><span class="nom-rapport">dep-manquante</span><span class="quoi">Missing dependency repaired by the LLM (zlib1g-dev)</span></a></li>
+  </ul>
+</section>
+
+<section class="appel" aria-labelledby="t-appel">
+  <form class="phrase-trou" id="forme-commande">
+    <h2 id="t-appel" class="cache">Try guadan</h2>
+    <span>Run guadan on</span>
+    <label class="cache" for="chemin">Path to your project</label>
+    <input id="chemin" placeholder="./project" autocomplete="off" spellcheck="false">
+    <button type="submit">now.</button>
+  </form>
+  <p class="apres">Nothing is sent: the page writes the commands to run on Linux or WSL, with Docker.</p>
+  <pre class="commandes" id="commandes" hidden><code></code></pre>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="invitation">
+    <p class="grand">The code is open.</p>
+    <a class="bouton clair" href="https://github.com/pierredamien21/guadan">Read the code</a>
+  </div>
+  <ul class="liens">
+    <li><a href="https://github.com/pierredamien21/guadan">GitHub</a></li>
+    <li><a href="https://github.com/pierredamien21/guadan/blob/main/docs/plan.md" hreflang="fr">Plan</a></li>
+    <li><a href="https://github.com/pierredamien21/guadan/blob/main/docs/decisions.md" hreflang="fr">Decisions</a></li>
+    <li><a href="https://github.com/pierredamien21/guadan/blob/main/docs/evaluation.md" hreflang="fr">Evaluation</a></li>
+  </ul>
+  <p class="credits"><span>Evaluation bugs: BugsC++, ARVO and OSS-Fuzz. Real example: muparser (BSD licence).</span>
+    <span>Images: reports produced by guadan.</span></p>
+  <p class="nom" aria-hidden="true">guadan</p>
+</footer>
+
+<script src="../app.js" defer></script>
+</body>
+</html>

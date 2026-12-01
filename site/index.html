@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>guadan — diagnostic prouvé de dépôts C/C++</title>
 <meta name="description" content="guadan compile un dépôt C/C++ CMake sous AddressSanitizer et UBSan, le teste, le fuzz, et ne déclare prouvé que ce qu'il a vu se produire, avec la commande pour le revoir.">
+<link rel="alternate" hreflang="fr" href="https://pierredamien21.github.io/guadan/">
+<link rel="alternate" hreflang="en" href="https://pierredamien21.github.io/guadan/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pierredamien21.github.io/guadan/">
 <meta property="og:title" content="guadan — Prouvé ou rien">
@@ -29,6 +31,7 @@
     <a href="#resultats">Résultats</a>
     <a href="#rapports">Rapports</a>
     <a href="https://github.com/pierredamien21/guadan">GitHub</a>
+    <a href="en/" hreflang="en" lang="en">English</a>
   </nav>
 </header>
 
@@ -38,7 +41,7 @@
   <h1 id="titre" class="phrase">
     <span>Prouvé</span>
     <span class="bande obturateur"><img src="img/muparser-ubsan.png" width="900" height="180"
-      alt="Extrait d'un rapport guadan : comportement indéfini prouvé dans muParserBytecode.cpp, ligne 158"></span>
+      alt="Extrait d'un rapport guadan : comportement indéfini prouvé dans muParserBytecode.cpp, ligne 159"></span>
     <span>ou rien.</span>
   </h1>
   <a class="bouton" href="https://github.com/pierredamien21/guadan">Voir le code sur GitHub</a>
@@ -50,14 +53,15 @@
   <h2 id="t-vitrine" class="entree">Tapez ce que le fuzzing a tapé.</h2>
   <div class="saisie entree" data-ui>
     <label class="cache" for="expr">Expression muparser</label>
-    <input id="expr" class="ligne" value="88e8&amp;&amp;2" spellcheck="false" autocomplete="off" maxlength="40">
+    <input id="expr" class="ligne" value="0||5e55" spellcheck="false" autocomplete="off" maxlength="40">
   </div>
   <div class="reponse entree" data-ui aria-live="polite">
     <p class="verdict" id="verdict">Comportement indéfini : UBSan arrête muparser.</p>
-    <pre><code id="sortie">muParserBytecode.cpp:158:25: runtime error: 8.8e+09 is outside the range of representable values of type 'int'</code></pre>
-    <p class="note" id="note">muparser 9e28c71, pré-calcul de <code>x &amp;&amp; y</code> par <code>(int)x &amp;&amp; (int)y</code>. Trouvé par guadan en deux minutes de fuzzing ; corrigé depuis en amont (430ce5c).</p>
+    <pre><code id="sortie">muParserBytecode.cpp:159:35: runtime error: 5e+55 is outside the range of representable values of type 'int'</code></pre>
+    <p class="note" id="note">muparser 9e28c71, pré-calcul de <code>x || y</code> par <code>(int)x || (int)y</code>. <code>0||5e55</code> est l'entrée exacte trouvée par le fuzzing de guadan ; corrigé depuis en amont (430ce5c).</p>
   </div>
   <div class="exemples entree">
+    <button type="button" data-expr="0||5e55">0||5e55</button>
     <button type="button" data-expr="88e8&amp;&amp;2">88e8&amp;&amp;2</button>
     <button type="button" data-expr="3&amp;&amp;4">3&amp;&amp;4</button>
     <button type="button" data-expr="-5e9||1">-5e9||1</button>
@@ -75,7 +79,7 @@
     <span class="a">optin.cplusplus.VirtualCall</span> sept fois, <span class="a">narrowing-conversions</span> treize fois,
     <span class="a">switch-missing-default-case</span>, <span class="a">unhandled-self-assignment</span>,
     <span class="a">integer-division</span>, <span class="a">empty-catch</span>, <span class="a">macro-parentheses</span>
-    et quelques autres&nbsp;: <span class="fin">trente-huit alertes, aucune sur la ligne 158.</span></p>
+    et quelques autres&nbsp;: <span class="fin">trente-huit alertes, aucune sur les lignes 158 et 159.</span></p>
 </section>
 
 <section class="etapes" id="etapes" aria-labelledby="t-etape">
@@ -101,15 +105,15 @@ cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug \
 cmake --build build                      [17/17] Linking CXX executable
 ctest --output-junit ctest.xml           1/1 tests passés
 cppcheck, clang-tidy                     38 alertes
-./fuzz/fuzzer -max_total_time=120        #110059 exécutions
-==UBSan== muParserBytecode.cpp:158:25: runtime error</code></pre>
+./fuzz/fuzzer -max_total_time=120        #51995 exécutions
+==UBSan== muParserBytecode.cpp:159:35: runtime error</code></pre>
     </div>
     <div class="fragment" data-etape="3" hidden>
       <div class="carte-rapport">
         <p class="chiffre-rapport"><b>1</b> constat prouvé <b>38</b> alertes non prouvées</p>
-        <p class="titre-constat">8.8e+09 is outside the range of representable values of type 'int'</p>
-        <p class="lieu">fuzzing · src/muParserBytecode.cpp:158</p>
-        <pre><code>docker run --rm -v /tmp/rapport/travail:/travail -w /travail guadan-outils \
+        <p class="titre-constat">5e+55 is outside the range of representable values of type 'int'</p>
+        <p class="lieu">fuzzing · src/muParserBytecode.cpp:159</p>
+        <pre><code>docker run --rm --ulimit=stack=67108864:67108864 -v /tmp/rapport/travail:/travail -w /travail guadan-outils \
   bash -c 'cd fuzz &amp;&amp; ./fuzzer crash-minimal'</code></pre>
       </div>
     </div>
@@ -149,6 +153,11 @@ cppcheck, clang-tidy                     38 alertes
     <li><b>cpp-peglib</b> <span>deux bugs de logique, prouvés par les tests du projet</span></li>
     <li><b>yaml-cpp</b> <span>un bug de logique, prouvé par les tests du projet</span></li>
   </ol>
+  <figure class="rejeu entree">
+    <video src="img/rejeu.mp4" poster="img/rejeu.jpg" width="1158" height="430" autoplay muted loop playsinline
+      aria-label="Terminal : la commande de reproduction du rapport muparser, relancée, affiche à nouveau l'erreur UBSan de muParserBytecode.cpp ligne 159"></video>
+    <figcaption>La commande écrite dans le rapport, relancée telle quelle : même erreur, même ligne. Enregistrement réel, non accéléré.</figcaption>
+  </figure>
   <p class="source entree">Bugs réels issus de <a href="https://github.com/Suresoft-GLaDOS/bugscpp">BugsC++</a>, versions boguée et corrigée analysées sur les machines de GitHub ; aucune fausse preuve. <a href="https://github.com/pierredamien21/guadan/blob/main/docs/evaluation.md">Méthode et chiffres complets</a>.</p>
 </section>
 

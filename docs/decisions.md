@@ -154,3 +154,16 @@ elle remplace. Statuts : acceptée, remplacée par D-xx.
   Une récursion infinie déborde toujours, quelle que soit la pile.
 - **Conséquence** : cJSON : 0 constat prouvé, 19 tests sur 19 réussis. L'évaluation est relancée pour
   vérifier que yaml_cpp-1 (`stack-overflow`) reste retrouvé.
+
+## D-17 — Vidéo LinkedIn : 4:5, voix anglaise, sous-titres français, enregistrements réels
+- **Date** : 2026-12-01 — **Statut** : acceptée (voix et musique : outils à confirmer)
+- **Pourquoi** : sur LinkedIn, la vidéo native se lit surtout sur téléphone et sans le son ; le
+  format 4:5 occupe plus d'écran que le 16:9, et des sous-titres incrustés rendent la vidéo lisible
+  muette (`docs/research/video-linkedin.md`). La voix anglaise vise un public large, les sous-titres
+  français le public francophone.
+- **Choix** : 1080 × 1350, environ 2 min 45 en cinq parties (`video/script.md`) ; terminal filmé avec
+  asciinema et rendu par agg, uniquement à partir d'exécutions réelles (`video/enregistrer.sh`) ;
+  toute accélération affichée « ×N ». Voix de synthèse et musique sous licence libre, à choisir à
+  l'écoute avant téléchargement.
+- **Conséquence** : le site et la vidéo montrent la même exécution de muparser (ligne 159, entrée
+  `0||5e55`) ; la ligne 158 de `docs/evaluation.md` reste la trace d'une exécution antérieure.

@@ -120,6 +120,9 @@ section { padding: 0 var(--marge); }
 .grand-chiffre { margin: 0; font-weight: 600; }
 .grand-chiffre span { display: block; font-size: clamp(140px, 17vw, 280px); font-weight: 800; line-height: .8; letter-spacing: -0.05em; color: var(--field-1); }
 .mis-de-cote { margin: 24px 0 0; max-width: 32ch; }
+.rejeu { grid-column: 1 / -1; margin: 0; }
+.rejeu video { display: block; width: 100%; height: auto; background: #2e1a0b; border-radius: 6px; }
+.rejeu figcaption { margin-top: 10px; color: var(--muted, inherit); max-width: 60ch; }
 .preuves { list-style: none; margin: 0; padding: 0; counter-reset: none; }
 .preuves li { background: var(--field-2); color: var(--field-2-ink); padding: 20px 22px; margin: 0 0 10px; display: grid; gap: 4px; }
 .preuves li:nth-child(even) { background: var(--surface); color: var(--ink); }
@@ -208,8 +211,9 @@ section { padding: 0 var(--marge); }
 
 /* Téléphone : une composition à part */
 @media (max-width: 700px) {
-  .barre nav a:not(:last-child) { display: none; }
+  .barre nav a:not(:nth-last-child(-n+2)) { display: none; }
   .phrase { flex-wrap: wrap; font-size: 21vw; justify-content: flex-start; }
+  .phrase:lang(en) { font-size: 15vw; } /* « or nothing. » est plus long que « ou rien. » */
   .bande { flex: 0 0 100%; order: 1; height: auto; aspect-ratio: 2 / 1; margin: .08em 0; }
   .phrase > span:last-child { order: 2; }
   .hero .bouton { margin-top: 32px; }
