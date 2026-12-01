@@ -167,3 +167,16 @@ elle remplace. Statuts : acceptée, remplacée par D-xx.
   l'écoute avant téléchargement.
 - **Conséquence** : le site et la vidéo montrent la même exécution de muparser (ligne 159, entrée
   `0||5e55`) ; la ligne 158 de `docs/evaluation.md` reste la trace d'une exécution antérieure.
+
+## D-18 — Voix de la vidéo : Kokoro-82M en local, par kokoro-onnx
+- **Date** : 2026-12-01 — **Statut** : acceptée (voix précise à choisir à l'écoute)
+- **Pourquoi** : voix anglaise naturelle, gratuite, utilisable commercialement (Apache 2.0) et
+  produite sur la machine, sans service en ligne (`docs/research/video-linkedin.md`). kokoro-onnx
+  évite PyTorch : 178 Mo de paquets et 354 Mo de modèle au lieu de plusieurs Go.
+- **Choix** : venv `~/kokoro/venv` dans WSL, `kokoro-onnx==0.6.1` installé avec
+  `--ignore-requires-python` (il déclare Python < 3.14, WSL a 3.14 ; le paquet est en pur Python et
+  `onnxruntime` 1.32 existe pour cp314 aarch64 ; synthèse vérifiée). Modèle de la publication
+  `model-files-v1.0` : `kokoro-v1.0.onnx` (325 532 387 octets, sha256 `7d5df8ec…3636a6c5`) et
+  `voices-v1.0.bin` (28 214 398 octets, sha256 `bca610b8…c29f1fbf7d`). Script `video/voix.py`,
+  sortie WAV en flottant 32 bits.
+- **Conséquence** : « guadan » est prononcé /ɡwˈɑːdən/. Rien n'est installé hors de `~/kokoro`.
