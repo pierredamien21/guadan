@@ -13,7 +13,7 @@ Mesures de guadan sur des bugs réels, publiées avec leurs limites. Tout se ré
 - **Pour chaque bug**, guadan analyse la version boguée et la version corrigée, que BugsC++ fournit
   (`bugscpp checkout`), sans LLM et sans fuzzing.
 - **Où** : machines GitHub x86-64, workflow [`evaluation.yml`](../.github/workflows/evaluation.yml),
-  exécution `45900229066` du 2026-11-26, sur le commit `bb1517d`, avec 64 Mo de pile (D-16). Une
+  exécution `45900229066` du 2026-11-26, sur le commit `61cb77a` (publié alors sous l'identifiant `bb1517d`), avec 64 Mo de pile (D-16). Une
   exécution précédente avec 8 Mo (`45574336860`) donnait exactement le même tableau.
 - **Réglages déclarés à la main**, comme le ferait un utilisateur qui connaît son projet :
   - exiv2 : paquets `libexpat1-dev zlib1g-dev`, drapeau `-Wno-register` (mot-clé interdit en C++17) ;
