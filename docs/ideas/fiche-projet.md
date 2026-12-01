@@ -24,8 +24,7 @@ les tests et les analyseurs, puis produit un rapport court à deux niveaux :
 Le LLM ne prouve rien lui-même (D-10). Il diagnostique les échecs de build, écrit les harnais,
 graines et dictionnaires de fuzzing, tente de façon bornée un test déclencheur, trie les alertes
 non prouvées en expliquant pourquoi, et explique les preuves.
-Tout le reste est un pipeline déterministe en Python (D-11). Le plan de réalisation est dans
-`docs/plan.md`.
+Tout le reste est un pipeline déterministe en Python (D-11).
 
 Le positionnement n'est pas « idée inédite » (Codex Security d'OpenAI et les systèmes du concours
 AIxCC prouvent déjà par exécution), mais « petit, ouvert, local, centré sur CMake, mesuré
@@ -80,7 +79,7 @@ moins de constats prouvés, jamais de faux, puisque chaque preuve est vérifiée
 
 ## Plan
 
-Voir `docs/plan.md` (tâches T1 à T22) et `SUIVI.md` (avancement).
+Les choix sont consignés dans `docs/decisions.md`, les mesures dans `docs/evaluation.md`.
 
 ## Ce qu'on ne fait pas, et pourquoi
 

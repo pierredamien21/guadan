@@ -212,3 +212,9 @@ elle remplace. Statuts : acceptée, remplacée par D-xx.
   anglais à l'écran, sous-titres français (ou anglais) incrustés, calés phrase par phrase sur la voix.
 - **Conséquence** : la liste des 38 alertes du site, qui venait d'une exécution plus ancienne, est
   remplacée par celle de l'exécution filmée (mêmes 38 alertes au total, règles différentes).
+
+## D-22 — Pas de version courte de la vidéo
+- **Date** : 2026-12-01 — **Statut** : acceptée ; remplace l'export de 45 s prévu par D-17
+- **Pourquoi** : la version complète (2 min 55) porte les cinq parties ; une version courte en
+  retirerait la démonstration réelle, qui est l'argument.
+- **Choix** : deux exports seulement, sous-titres français et sous-titres anglais.

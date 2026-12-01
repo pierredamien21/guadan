@@ -8,9 +8,10 @@ build/
 # Caches Python
 __pycache__/
 
-# Aperçus locaux
+# Aperçus et sorties vidéo locales
 .apercu/
 video/brut/
 video/sortie/
+# musique sous licence Pixabay : jamais redistribuée seule (D-20)
 video/musique/*
 !video/musique/LISEZMOI.md

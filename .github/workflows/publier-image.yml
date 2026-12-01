@@ -1,4 +1,4 @@
-# T17 : publie l'image d'outils sur le registre GitHub, en arm64 et amd64, à chaque étiquette de
+# Publie l'image d'outils sur le registre GitHub, en arm64 et amd64, à chaque étiquette de
 # version (git tag v0.1.0 && git push origin v0.1.0). Ne se déclenche jamais tout seul.
 name: Publier l'image
 

@@ -1,4 +1,4 @@
-"""Voix anglaise de la vidéo (T31), avec Kokoro-82M en local (kokoro-onnx, licence Apache 2.0).
+"""Voix anglaise de la vidéo, avec Kokoro-82M en local (kokoro-onnx, licence Apache 2.0).
 
 Prérequis dans WSL : venv ~/kokoro/venv (kokoro-onnx 0.6.1), modèle dans ~/kokoro/modele (D-18).
 Usage :

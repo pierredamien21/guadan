@@ -1,4 +1,4 @@
-"""T12 (tests déclencheurs, tentative bornée) et T13 (tri expliqué des alertes)."""
+"""Tests déclencheurs (tentative bornée) et tri expliqué des alertes."""
 import json
 from pathlib import Path
 

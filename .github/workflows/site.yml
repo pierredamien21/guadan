@@ -1,4 +1,4 @@
-# T19 : publie le site vitrine (dossier site/) sur GitHub Pages à chaque changement.
+# Publie le site vitrine (dossier site/) sur GitHub Pages à chaque changement.
 name: Site
 
 on:

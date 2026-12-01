@@ -1,7 +1,7 @@
 # Script de la vidéo de démonstration (2 min 30)
 
 Une vidéo d'écran, sans montage compliqué : un terminal Ubuntu (WSL) à gauche, le navigateur à
-droite. Tout ce qui est montré a déjà été exécuté et mesuré (voir `JOURNAL.md`) ; refaire les
+droite. Tout ce qui est montré a déjà été exécuté et mesuré (voir `docs/evaluation.md`) ; refaire les
 commandes avant l'enregistrement, les chiffres peuvent varier d'une campagne de fuzzing à l'autre.
 
 ## Préparation (hors caméra)

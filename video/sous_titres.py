@@ -1,4 +1,4 @@
-"""Sous-titres de la vidéo (T32), en français et en anglais, calés sur la voix phrase par phrase.
+"""Sous-titres de la vidéo, en français et en anglais, calés sur la voix phrase par phrase.
 
 Chaque phrase anglaise a son minutage (video/voix.py script → <n>.json) ; la phrase française de
 même rang dans video/script.md s'affiche au même moment. Une phrase trop longue est coupée en

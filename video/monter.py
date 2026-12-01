@@ -1,4 +1,4 @@
-"""Montage de la vidéo (T32) : 1080 x 1350, 30 i/s, voix anglaise, sous-titres incrustés (FR et EN).
+"""Montage de la vidéo : 1080 x 1350, 30 i/s, voix anglaise, sous-titres incrustés (FR et EN).
 
 Prérequis (dans WSL) : voix (video/voix.py script sortie/voix), scènes (video/scenes.sh, sous
 Windows), terminaux réels (video/brut/*.cast), musique dans video/musique/.

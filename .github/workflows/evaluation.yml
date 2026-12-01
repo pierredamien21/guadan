@@ -1,4 +1,4 @@
-# Étape 3 (T15) : guadan sur le jeu de bugs figé eval/jeu.json, versions boguée et corrigée,
+# Évaluation : guadan sur le jeu de bugs figé eval/jeu.json, versions boguée et corrigée,
 # sans LLM (mesure reproductible et sans clé). Résultat : eval/resultats.md en artefact.
 name: Évaluation
 

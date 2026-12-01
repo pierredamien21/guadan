@@ -73,7 +73,7 @@ Rapports bruts : [`eval/resultats/`](../eval/resultats/) (`rapport.json` par ver
 - **Aucune fausse preuve sur ces 12 bugs** : aucun constat de la version boguée n'est attribué au
   bug alors qu'il existe aussi dans la version corrigée. Le `stack-overflow` de yaml_cpp-1 persiste
   avec 64 Mo de pile : c'est une récursion infinie, pas un effet de l'instrumentation.
-- **Une fausse preuve ailleurs, corrigée** : sur cJSON (T21), un test de récursion profonde mais
+- **Une fausse preuve ailleurs, corrigée** : sur cJSON, un test de récursion profonde mais
   voulue débordait la pile de 8 Mo sous ASan et UBSan. D'où D-16 ; détail dans
   [demo-projets.md](demo-projets.md).
 
@@ -104,7 +104,7 @@ Test préalable (étape 0, `experiences/etape0/`) : sur 6 alertes, Groq n'a prod
 preuve et a écarté 5 fausses alertes avec une raison juste, mais il a déclaré la vraie faille d'ARVO
 25402 impossible à déclencher. D'où D-10 : le LLM outille, il ne prouve pas.
 
-## 3. Comparaisons (T16)
+## 3. Comparaisons
 
 | Question | Réponse mesurée |
 |---|---|

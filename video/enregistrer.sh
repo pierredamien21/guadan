@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Enregistre les séquences de terminal réelles de la vidéo (T30), dans WSL, avec asciinema.
+# Enregistre les séquences de terminal réelles de la vidéo, dans WSL, avec asciinema.
 # Prérequis : image guadan-outils, lanceur ~/.local/bin/guadan, clé Groq dans ~/.bashrc,
 # muparser cloné dans ~/guadan-travail/muparser. Usage : enregistrer.sh <dossier de sortie>
 set -euo pipefail

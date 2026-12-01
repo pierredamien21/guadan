@@ -1,4 +1,4 @@
-# guadan sur quatre projets open source actuels (T21)
+# guadan sur quatre projets open source actuels
 
 Le 2026-11-26, sur la machine ARM64 de développement, avec Groq (gpt-oss-120b), tri des alertes
 et 120 s de fuzzing avec un harnais écrit par le LLM. Ces projets sont fuzzés en continu par
@@ -28,7 +28,7 @@ exception près, qui était une erreur de guadan.
   pas tout seul. Avec `-DYAML_CPP_BUILD_TESTS=ON`, ils tourneraient ; ce réglage n'a pas été essayé ici.
 - **Coût** : de 7 500 à 17 000 jetons par projet, soit 44 187 pour les quatre, sur 200 000 par jour.
 
-## Rien à signaler en amont (T22)
+## Rien à signaler en amont
 
 Aucun de ces quatre projets n'a de défaut prouvé dans sa version actuelle, et le défaut trouvé sur
 muparser `9e28c71` est déjà corrigé. Il n'y a donc pas de bug à signaler pour l'instant : en

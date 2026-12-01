@@ -1,4 +1,4 @@
-"""Mixage de la bande son (T31) : chaque piste de voix à son créneau de video/script.md, la musique
+"""Mixage de la bande son : chaque piste de voix à son créneau de video/script.md, la musique
 abaissée sous la voix, l'ensemble à −16 LUFS et −1 dBTP (D-17, D-20). Rien d'autre que ffmpeg.
 
 Usage (WSL) : python3 video/mixer.py <dossier des voix> <musique.mp3> <sortie.wav>

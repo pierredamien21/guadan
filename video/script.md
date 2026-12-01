@@ -1,4 +1,4 @@
-# Script de la vidéo LinkedIn (T32) : voix anglaise, sous-titres français
+# Script de la vidéo LinkedIn : voix anglaise, sous-titres français
 
 Format 1080 × 1350 (4:5), 30 i/s, environ 2 min 45. Mixage −16 LUFS, crête −1 dBTP, musique
 calme 18 à 20 dB sous la voix. Sous-titres français incrustés ; une version sous-titrée en anglais.
@@ -37,7 +37,6 @@ regarde surtout sur téléphone, D-21).
 
 - `sortie/guadan-fr.mp4` : voix anglaise, sous-titres français incrustés (LinkedIn FR).
 - `sortie/guadan-en.mp4` : voix anglaise, sous-titres anglais incrustés.
-- `sortie/guadan-45s.mp4` : accroche, 3b, 4, écran final (pas encore monté).
 
 Fabrication : `voix.py script` → `scenes.sh` (Windows) → `monter.py` (mixage, sous-titres, plans,
 export), décrite en tête de chaque script.
