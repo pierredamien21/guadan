@@ -1,0 +1,32 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport guadan</title>
+<style>
+:root{--fond:#fbfaf8;--texte:#1d1d1b;--doux:#5f5e5a;--trait:#e2dfd8;--prouve:#b42318;--carte:#fff;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--fond:#161614;--texte:#ecebe6;--doux:#a3a19a;--trait:#33322e;--prouve:#f97066;--carte:#1f1f1c;--code:#26251f}}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.2rem;margin:40px 0 12px}
+.meta{color:var(--doux);font-size:.9rem}
+.chiffres{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}
+.chiffres div{min-width:120px}.chiffres b{display:block;font-size:1.8rem}
+.constat{background:var(--carte);border:1px solid var(--trait);border-left:4px solid var(--prouve);border-radius:6px;padding:16px;margin:12px 0}
+.constat h3{margin:0 0 6px;font-size:1.05rem}
+pre{background:var(--code);padding:12px;border-radius:4px;overflow-x:auto;font-size:.82rem;white-space:pre}
+.tableau{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td{overflow-wrap:anywhere}td,th{border-bottom:1px solid var(--trait);padding:6px 8px;text-align:left;vertical-align:top}
+details summary{cursor:pointer;color:var(--doux)}
+</style></head><body><main>
+<h1>Rapport guadan : ub-entier</h1>
+<p class="meta">2026-11-24T18:48:50+00:00 · guadan 0.1.0 · image guadan-outils</p>
+<div class="chiffres"><div><b>1</b>constats prouvés</div>
+<div><b>1 / 2</b>tests échoués</div>
+<div><b>0</b>alertes non prouvées</div></div>
+<h2>Prouvé</h2><p class="meta">Observé à l'exécution, avec la commande pour le revoir.</p><article class='constat'><h3>signed integer overflow dans calcul.cpp</h3><p class='meta'>sanitizer · calcul.cpp:3 · test moyenne_grands</p><p>Pour le reproduire :</p><pre>docker run --rm -v /chemin/vers/travail:/travail -w /travail guadan-outils bash -c &#x27;ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 ctest --test-dir build -R &#x27;&quot;&#x27;&quot;&#x27;^moyenne_grands$&#x27;&quot;&#x27;&quot;&#x27; --output-on-failure&#x27;</pre><details><summary>Preuve observée</summary><pre>/travail/src/calcul.cpp:3:15: runtime error: signed integer overflow: 2147483647 + 2147483645 cannot be represented in type &#x27;int&#x27;
+    #0 0xb9424e0249e4 in moyenne(int, int) /travail/src/calcul.cpp:3:15
+    #1 0xb9424e023d70 in main /travail/src/test_calcul.cpp:9:16
+    #2 0xfcd64bb284c0  (/lib/aarch64-linux-gnu/libc.so.6+0x284c0) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #3 0xfcd64bb28594 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x28594) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #4 0xb9424df4532c in _start (/travail/build/test_calcul+0x3532c) (BuildId: e32550147969aa1fc9923b23dbcbd014cb318d70)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /travail/src/calcul.cpp:3:15 </pre></details></article>
+<h2>Non prouvé</h2><p class="meta">Alertes d'analyse statique qu'aucune exécution n'a confirmées.</p><p>Aucune alerte.</p>
+</main></body></html>

@@ -126,6 +126,19 @@ section { padding: 0 var(--marge); }
 .r32 { width: min(100%, 520px); aspect-ratio: 3 / 2; }
 .r11 { width: min(100%, 360px); aspect-ratio: 1; }
 
+/* 6 bis. Galerie : de vrais rapports, en liste */
+.galerie { margin-top: var(--ecart); }
+.galerie h2 { font-size: var(--step-head); font-weight: 800; letter-spacing: -0.04em; line-height: .95; margin: 0 0 16px; }
+.galerie > p { max-width: 56ch; margin: 0 0 40px; }
+.liste-rapports { list-style: none; margin: 0; padding: 0; }
+.liste-rapports a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: baseline;
+  padding: 18px 0; text-decoration: none; transition: background .15s ease, padding .15s ease; }
+.liste-rapports li:nth-child(odd) a { background: var(--surface); padding-inline: 16px; }
+.liste-rapports li:nth-child(even) a { padding-inline: 16px; }
+.liste-rapports a:hover { background: var(--accent); }
+.nom-rapport { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.02em; }
+.quoi { color: var(--ink); }
+
 /* 7. Appel : une phrase avec un trou */
 .appel { margin-top: var(--ecart); padding-bottom: var(--ecart); }
 .phrase-trou { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25em; font-weight: 800; font-size: clamp(30px, 6vw, 96px);
@@ -200,6 +213,7 @@ section { padding: 0 var(--marge); }
   .rangee img { margin-top: 20px; width: 100%; }
   .rangee:nth-child(3n) img { width: 70%; margin-left: auto; }
   .rangee:nth-child(3n+1) img { width: 55%; }
+  .liste-rapports a { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .phrase-trou { font-size: 7.4vw; }
   .phrase-trou > span { flex: 0 0 100%; }
   .phrase-trou input { flex: 1; width: auto; min-width: 0; }

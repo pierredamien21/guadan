@@ -17,6 +17,7 @@
   <nav aria-label="Navigation principale">
     <a href="#essayer">Essayer</a>
     <a href="#etapes">Fonctionnement</a>
+    <a href="#rapports">Rapports</a>
     <a href="https://github.com/pierredamien21/guadan">GitHub</a>
   </nav>
 </header>
@@ -156,13 +157,27 @@ cppcheck, clang-tidy                     38 alertes
       alt="Rapport guadan de l'exemple parseur-fragile : stack-buffer-overflow trouvé par fuzzing">
   </div>
   <div class="rangee">
-    <div class="texte entree"><h3>Mesuré, limites comprises.</h3>
-      <p id="evaluation">Sur douze bugs réels de BugsC++ : onze builds, cinq bugs prouvés, soit tous
-        ceux que les tests du projet couvrent, à côté de 3 768 alertes statiques. Les six autres, et
-        pourquoi, sont publiés avec.</p></div>
+    <div class="texte entree"><h3>Mesuré sur de vrais bugs.</h3>
+      <p id="evaluation">Cinq bugs réels de projets open source, issus de BugsC++, prouvés automatiquement,
+        chacun avec sa commande de reproduction, et sans aucune fausse preuve. Méthode et chiffres
+        complets sur GitHub.</p></div>
     <img class="r32 entree" src="img/rapport-muparser.png" width="900" height="600" loading="lazy"
       alt="Rapport guadan de muparser : un constat prouvé, trente-huit alertes non prouvées">
   </div>
+</section>
+
+<section class="galerie" id="rapports" aria-labelledby="t-galerie">
+  <h2 id="t-galerie" class="entree">Ouvrez de vrais rapports.</h2>
+  <p class="entree">Produits par guadan, tels quels : chaque constat prouvé y vient avec sa commande et sa preuve.</p>
+  <ul class="liste-rapports entree">
+    <li><a href="rapports/muparser/"><span class="nom-rapport">muparser</span><span class="quoi">muparser 9e28c71 : comportement indéfini trouvé par fuzzing, 38 alertes non prouvées</span></a></li>
+    <li><a href="rapports/parseur-fragile/"><span class="nom-rapport">parseur-fragile</span><span class="quoi">Dépassement de pile trouvé par fuzzing avec un harnais écrit par le LLM</span></a></li>
+    <li><a href="rapports/alertes/"><span class="nom-rapport">alertes</span><span class="quoi">Alerte statique prouvée par un test déclencheur, alertes triées en français</span></a></li>
+    <li><a href="rapports/debordement-tas/"><span class="nom-rapport">debordement-tas</span><span class="quoi">Dépassement de tas prouvé par AddressSanitizer pendant les tests du projet</span></a></li>
+    <li><a href="rapports/ub-entier/"><span class="nom-rapport">ub-entier</span><span class="quoi">Dépassement d'entier signé prouvé par UBSan</span></a></li>
+    <li><a href="rapports/vieux-code/"><span class="nom-rapport">vieux-code</span><span class="quoi">Vieux code réparé par le LLM (-Wno-register) avant l'analyse</span></a></li>
+    <li><a href="rapports/dep-manquante/"><span class="nom-rapport">dep-manquante</span><span class="quoi">Dépendance manquante réparée par le LLM (zlib1g-dev)</span></a></li>
+  </ul>
 </section>
 
 <section class="appel" aria-labelledby="t-appel">

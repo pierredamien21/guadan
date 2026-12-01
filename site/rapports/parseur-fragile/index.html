@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport guadan</title>
+<style>
+:root{--fond:#f3efe2;--texte:#2b170a;--doux:#6b5340;--surface:#e6dfcb;--code:#ebe4d1;--prouve:#a8661c;--olive:#525e1b}
+@media (prefers-color-scheme:dark){:root{--fond:#472913;--texte:#e4e0cf;--doux:#c9b597;--surface:#55321a;--code:#2e1a0b;--prouve:#c79a3e;--olive:#8a9a3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(1.8rem,1.2rem + 2.4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 8px}
+h2{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin:48px 0 8px}
+.meta{color:var(--doux);font-size:.88rem;margin:0 0 12px}
+.chiffres{display:flex;gap:40px;flex-wrap:wrap;margin:32px 0 8px}
+.chiffres div{min-width:120px;font-weight:600}
+.chiffres b{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.constat{background:var(--surface);border-left:6px solid var(--prouve);padding:20px 22px;margin:14px 0}
+.constat h3{margin:0 0 6px;font-size:1.15rem;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px;overflow-x:auto;font-size:.82rem;line-height:1.45;white-space:pre;margin:8px 0}
+.tableau{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}
+td{overflow-wrap:anywhere}td,th{padding:10px 12px;text-align:left;vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}th{font-weight:800}
+td i{color:var(--doux)}
+details summary{cursor:pointer;color:var(--doux);font-weight:600}
+li{margin:6px 0}
+</style></head><body><main>
+<h1>Rapport guadan : parseur-fragile</h1>
+<p class="meta">2026-11-24T18:50:20+00:00 · guadan 0.1.0 · image guadan-outils</p>
+<div class="chiffres"><div><b>1</b>constats prouvés</div>
+<div><b>0 / 1</b>tests échoués</div>
+<div><b>0</b>alertes non prouvées</div></div>
+<h2>Prouvé</h2><p class="meta">Observé à l'exécution, avec la commande pour le revoir.</p><article class='constat'><h3>stack-buffer-overflow dans lire_message[abi:cxx11](unsigned char const*, unsigned long)</h3><p class='meta'>fuzzing · parseur.cpp:12 · test fuzzing (écrit par le LLM)</p><p>Pour le reproduire :</p><pre>docker run --rm -v /chemin/vers/travail:/travail -w /travail guadan-outils bash -c &#x27;cd fuzz &amp;&amp; ASAN_OPTIONS=detect_leaks=0 ./fuzzer crash-minimal&#x27;</pre><details><summary>Preuve observée</summary><pre>==1==ERROR: AddressSanitizer: stack-buffer-overflow on address 0xfde28db00050 at pc 0xba0d4ec399ec bp 0xffffd5bd21c0 sp 0xffffd5bd19b0
+WRITE of size 33 at 0xfde28db00050 thread T0
+    #0 0xba0d4ec399e8 in __asan_memcpy (/travail/fuzz/fuzzer+0x1099e8) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3)
+    #1 0xba0d4ec7c430 in lire_message[abi:cxx11](unsigned char const*, unsigned long) /travail/src/parseur.cpp:12:5
+    #2 0xba0d4ec7b918 in LLVMFuzzerTestOneInput /travail/fuzz/harnais.cpp:15:27
+    #3 0xba0d4eb8480c in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/travail/fuzz/fuzzer+0x5480c) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3)
+    #4 0xba0d4eb6ec14 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/travail/fuzz/fuzzer+0x3ec14) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3)
+    #5 0xba0d4eb74234 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/travail/fuzz/fuzzer+0x44234) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3)
+    #6 0xba0d4eb9d194 in main (/travail/fuzz/fuzzer+0x6d194) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3)
+    #7 0xfde28f8784c0  (/lib/aarch64-linux-gnu/libc.so.6+0x284c0) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #8 0xfde28f878594 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x28594) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #9 0xba0d4eb6a66c in _start (/travail/fuzz/fuzzer+0x3a66c) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3)
+
+Address 0xfde28db00050 is located in stack of thread T0 at offset 80 in frame
+    #0 0xba0d4ec7bae8 in lire_message[abi:cxx11](unsigned char const*, unsigned long) /travail/src/parseur.cpp:5
+
+  This frame has 4 object(s):
+    [32, 33) &#x27;ref.tmp&#x27; (line 7)
+    [48, 80) &#x27;tampon&#x27; (line 9)
+    [112, 113) &#x27;ref.tmp12&#x27; (line 11) &lt;== Memory access at offset 80 partially underflows this variable
+    [128, 129) &#x27;ref.tmp28&#x27; (line 13)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/travail/fuzz/fuzzer+0x1099e8) (BuildId: ca0996fceb202d53dd45db593dbe2448d852f0f3) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0xfde28daffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xfde28daffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xfde28daffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xfde28dafff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xfde28dafff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</pre></details></article>
+<h2>Non prouvé</h2><p class="meta">Alertes d'analyse statique qu'aucune exécution n'a confirmées.</p><p>Aucune alerte.</p>
+</main></body></html>

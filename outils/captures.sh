@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Régénère les images du site (site/img) à partir de vrais rapports guadan rangés dans .apercu/<cas>/.
+# Régénère les images du site (site/img) à partir des vrais rapports publiés dans site/rapports/<cas>/
+# (chemins locaux déjà masqués).
 # Recadrage sans dépendance : une page cadre le rapport sur un élément, Edge sans interface la
 # photographie à la taille voulue. À lancer depuis Git Bash sous Windows, rapports déjà produits.
 set -euo pipefail
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
-APERCU="$RACINE/.apercu"
+APERCU="$RACINE/site"
 EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 PORT=8766
 
@@ -17,21 +18,21 @@ const q = new URLSearchParams(location.search), f = document.getElementById("f")
 f.style.width = (q.get("l") || 1200) + "px"; f.style.height = "6000px";
 f.onload = () => {
   f.contentDocument.querySelectorAll("details").forEach((d) => { d.open = true; });
-  // variante sombre du rapport (Edge sans interface s'affiche en clair)
-  const sombre = {"--fond":"#472913","--texte":"#e4e0cf","--doux":"#c9b597","--surface":"#55321a","--code":"#2e1a0b","--prouve":"#c79a3e","--olive":"#8a9a3a"};
-  for (const [k, v] of Object.entries(sombre)) f.contentDocument.documentElement.style.setProperty(k, v);
+  // variante claire du rapport, quel que soit le thème du système (feuille couleur os sur le site tabac)
+  const clair = {"--fond":"#f3efe2","--texte":"#2b170a","--doux":"#6b5340","--surface":"#e6dfcb","--code":"#ebe4d1","--prouve":"#a8661c"};
+  for (const [k, v] of Object.entries(clair)) f.contentDocument.documentElement.style.setProperty(k, v);
   const el = q.get("sel") && f.contentDocument.querySelector(q.get("sel"));
   const y = el ? el.getBoundingClientRect().top + Number(q.get("dy") || 0) : 0;
   f.style.marginTop = -y + "px";
   f.style.marginLeft = -(q.get("dx") || 0) + "px";
 };
-f.src = q.get("r") + "/rapport.html";
+f.src = "rapports/" + q.get("r") + "/index.html";
 </script>
 EOF
 
 python -m http.server "$PORT" --bind 127.0.0.1 --directory "$APERCU" > /dev/null 2>&1 &
 SERVEUR=$!
-trap 'kill $SERVEUR' EXIT
+trap 'kill $SERVEUR; rm -f "$APERCU/capture.html"' EXIT
 sleep 2
 
 capture() { # nom largeur hauteur rapport sélecteur [dy] [largeur du rapport] [dx]

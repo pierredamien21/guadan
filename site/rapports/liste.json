@@ -1,0 +1,9 @@
+{
+ "muparser": "muparser 9e28c71 : comportement indéfini trouvé par fuzzing, 38 alertes non prouvées",
+ "parseur-fragile": "Dépassement de pile trouvé par fuzzing avec un harnais écrit par le LLM",
+ "alertes": "Alerte statique prouvée par un test déclencheur, alertes triées en français",
+ "debordement-tas": "Dépassement de tas prouvé par AddressSanitizer pendant les tests du projet",
+ "ub-entier": "Dépassement d'entier signé prouvé par UBSan",
+ "vieux-code": "Vieux code réparé par le LLM (-Wno-register) avant l'analyse",
+ "dep-manquante": "Dépendance manquante réparée par le LLM (zlib1g-dev)"
+}
