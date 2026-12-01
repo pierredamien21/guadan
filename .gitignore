@@ -12,3 +12,5 @@ __pycache__/
 .apercu/
 video/brut/
 video/sortie/
+video/musique/*
+!video/musique/LISEZMOI.md

@@ -188,3 +188,14 @@ elle remplace. Statuts : acceptée, remplacée par D-xx.
   `video/voix.py`) ; les sous-titres gardent « UBSan ».
 - **Conséquence** : à cette vitesse, le premier texte ne donnait que 100 s de voix pour 2 min 50 ; le
   texte a été complété (contexte de muparser, entrée trouvée, prérequis, clé facultative) : 134 s.
+
+## D-20 — Musique : « Soft Corporate Piano Background 2 » (Megis-music, Pixabay)
+- **Date** : 2026-12-01 — **Statut** : acceptée
+- **Pourquoi** : choisie parmi trois morceaux calmes de plus de 2 min 55 dont la page ne
+  porte pas « Content ID Registered » (huit autres écartés pour cette raison). Marqué « généré par
+  IA » par Pixabay ; licence Pixabay Content License.
+- **Choix** : fichier dans `video/musique/`, hors de git (la licence interdit la redistribution du
+  morceau seul). Au mixage : musique 18 à 20 dB sous la voix, abaissée pendant la parole
+  (sidechaincompress), ensemble à −16 LUFS, crête −1 dBTP.
+- **Conséquence** : morceau plus mélodique que les deux autres ; le niveau sous la voix sera vérifié
+  à l'écoute.
