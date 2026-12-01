@@ -17,6 +17,7 @@
   <nav aria-label="Navigation principale">
     <a href="#essayer">Essayer</a>
     <a href="#etapes">Fonctionnement</a>
+    <a href="#resultats">Résultats</a>
     <a href="#rapports">Rapports</a>
     <a href="https://github.com/pierredamien21/guadan">GitHub</a>
   </nav>
@@ -124,6 +125,22 @@ cppcheck, clang-tidy                     38 alertes
   <p class="calcul">200 000 jetons par jour (offre gratuite de Groq pour gpt-oss-120b) divisés par les
     jetons d'une analyse. Mesuré : 1 157 pour réparer un vieux build, 7 294 pour fuzzer un petit parseur,
     15 366 pour muparser avec fuzzing et tri. Sans clé, guadan tourne sans limite, sans LLM.</p>
+</section>
+
+<section class="resultats" id="resultats" aria-labelledby="t-resultats">
+  <div class="gauche entree">
+    <h2 id="t-resultats">Ce que guadan a prouvé.</h2>
+    <p class="grand-chiffre"><span>6</span>bugs réels, chacun avec sa commande</p>
+    <p class="mis-de-cote"><b>3 768</b> alertes statiques mises de côté en « non prouvé » sur les mêmes projets.</p>
+  </div>
+  <ol class="preuves entree">
+    <li><b>muparser</b> <span>comportement indéfini, trouvé seul par fuzzing en deux minutes, corrigé depuis par ses auteurs</span></li>
+    <li><b>cpp-peglib</b> <span>liaison d'une référence à un pointeur nul, relevée par UBSan, dans la zone même du correctif</span></li>
+    <li><b>yaml-cpp</b> <span>récursion infinie, relevée par AddressSanitizer</span></li>
+    <li><b>cpp-peglib</b> <span>deux bugs de logique, prouvés par les tests du projet</span></li>
+    <li><b>yaml-cpp</b> <span>un bug de logique, prouvé par les tests du projet</span></li>
+  </ol>
+  <p class="source entree">Bugs réels issus de <a href="https://github.com/Suresoft-GLaDOS/bugscpp">BugsC++</a>, versions boguée et corrigée analysées sur les machines de GitHub ; aucune fausse preuve. <a href="https://github.com/pierredamien21/guadan/blob/main/docs/evaluation.md">Méthode et chiffres complets</a>.</p>
 </section>
 
 <section class="promesses" aria-labelledby="t-promesses">

@@ -114,6 +114,18 @@ section { padding: 0 var(--marge); }
 .unite { font-size: .14em; letter-spacing: -0.01em; margin-left: .3em; white-space: nowrap; }
 .calcul { grid-column: 2; grid-row: 3; align-self: end; max-width: 38ch; margin: 0; }
 
+/* 5 bis. Résultats : un grand chiffre, la liste des preuves */
+.resultats { margin-top: var(--ecart); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; row-gap: 32px; align-items: start; }
+.resultats h2 { font-size: var(--step-head); font-weight: 800; letter-spacing: -0.04em; line-height: .95; margin: 0 0 24px; }
+.grand-chiffre { margin: 0; font-weight: 600; }
+.grand-chiffre span { display: block; font-size: clamp(140px, 17vw, 280px); font-weight: 800; line-height: .8; letter-spacing: -0.05em; color: var(--field-1); }
+.mis-de-cote { margin: 24px 0 0; max-width: 32ch; }
+.preuves { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.preuves li { background: var(--field-2); color: var(--field-2-ink); padding: 20px 22px; margin: 0 0 10px; display: grid; gap: 4px; }
+.preuves li:nth-child(even) { background: var(--surface); color: var(--ink); }
+.preuves b { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.02em; }
+.source { grid-column: 1 / -1; margin: 0; max-width: 72ch; }
+
 /* 6. Promesses : un axe, des captures de vrais rapports */
 .promesses { margin-top: var(--ecart); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
 .promesses > h2 { grid-column: 3 / -1; font-size: var(--step-head); font-weight: 800; letter-spacing: -0.04em; line-height: .95; margin: 0 0 96px; }
@@ -182,6 +194,7 @@ section { padding: 0 var(--marge); }
 }
 
 @media (max-width: 1000px) {
+  .resultats { grid-template-columns: minmax(0, 1fr); }
   .unite { display: block; margin: 12px 0 0; font-size: var(--step-lead); }
   .etapes { grid-template-columns: minmax(0, 1fr); }
   .champ-fragment { order: -1; min-height: 46svh; padding: 24px var(--marge); }
@@ -214,6 +227,7 @@ section { padding: 0 var(--marge); }
   .rangee:nth-child(3n) img { width: 70%; margin-left: auto; }
   .rangee:nth-child(3n+1) img { width: 55%; }
   .liste-rapports a { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .grand-chiffre span { font-size: 38vw; }
   .phrase-trou { font-size: 7.4vw; }
   .phrase-trou > span { flex: 0 0 100%; }
   .phrase-trou input { flex: 1; width: auto; min-width: 0; }

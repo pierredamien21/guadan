@@ -10,3 +10,5 @@ __pycache__/
 
 # Aperçus locaux
 .apercu/
+video/brut/
+video/sortie/
