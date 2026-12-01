@@ -199,3 +199,16 @@ elle remplace. Statuts : acceptée, remplacée par D-xx.
   (sidechaincompress), ensemble à −16 LUFS, crête −1 dBTP.
 - **Conséquence** : morceau plus mélodique que les deux autres ; le niveau sous la voix sera vérifié
   à l'écoute.
+
+## D-21 — Montage : ×5 avec horloge du temps réel, pas de QR code
+- **Date** : 2026-12-01 — **Statut** : acceptée ; précise D-17
+- **Pourquoi** : l'analyse filmée dure 101 s ; à ×4 elle débordait de son créneau de 25 s. Les temps
+  morts ne sont jamais compressés (agg `--idle-time-limit 1000`) : seule une vitesse constante,
+  affichée, garde la séquence honnête. Sur LinkedIn, la vidéo se regarde surtout sur téléphone, où
+  un QR code ne sert à rien.
+- **Choix** : analyse à ×5, version corrigée à ×8, reproduction en temps réel ; chaque plan accéléré
+  porte « ×N » et une horloge du temps réel (0:00 à 1:42 pour l'analyse). La voix dit « sped up five
+  times ». Écran final : adresses du dépôt et du site. Scènes fixes dans `video/scenes.html`, textes
+  anglais à l'écran, sous-titres français (ou anglais) incrustés, calés phrase par phrase sur la voix.
+- **Conséquence** : la liste des 38 alertes du site, qui venait d'une exécution plus ancienne, est
+  remplacée par celle de l'exécution filmée (mêmes 38 alertes au total, règles différentes).

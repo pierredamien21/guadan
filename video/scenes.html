@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- Scènes fixes de la vidéo (T32), 1080 x 1350, une par valeur de ?s=… ; rendues par video/scenes.sh.
+     Le bas (300 px) reste libre pour les sous-titres. Chiffres : video/script.md, docs/evaluation.md. -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --fond:#472913; --encre:#e4e0cf; --doux:#c9b597; --surface:#55321a; --code:#2e1a0b; --or:#c79a3e; --olive:#525e1b; }
+  html, body { margin:0; width:1080px; height:1350px; overflow:hidden; background:var(--fond); color:var(--encre);
+    font-family:"Schibsted Grotesk", sans-serif; }
+  .scene { display:none; box-sizing:border-box; width:1080px; height:1350px; padding:90px 80px 330px; }
+  .scene.vue { display:flex; flex-direction:column; }
+  .marque { font-weight:600; font-size:34px; }
+  .mono { font-family:"Cascadia Mono", Consolas, monospace; }
+  h1, h2, p { margin:0; }
+  /* accroche */
+  #titre { justify-content:center; gap:28px; }
+  #titre .mot { font-weight:800; font-size:190px; letter-spacing:-0.05em; line-height:.9; }
+  #titre .bande { height:200px; border-radius:16px; overflow:hidden; }
+  #titre .bande img { width:100%; height:100%; object-fit:cover; object-position:0 50%; }
+  /* cartes de partie */
+  .carte { justify-content:center; }
+  .carte .num { font-weight:800; font-size:120px; color:var(--or); line-height:1; }
+  .carte h1 { font-weight:800; font-size:150px; letter-spacing:-0.05em; line-height:.92; margin-top:24px; }
+  /* alertes */
+  #alertes h1 { font-weight:800; font-size:110px; letter-spacing:-0.04em; line-height:.95; }
+  #alertes .qui { font-size:30px; color:var(--doux); margin:18px 0 32px; }
+  #alertes ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:27px; }
+  #alertes li { display:flex; justify-content:space-between; border-bottom:1px solid var(--surface); padding-bottom:6px; }
+  #alertes li b { color:var(--or); font-weight:600; }
+  #alertes .zero { margin-top:auto; font-weight:800; font-size:58px; color:var(--or); letter-spacing:-0.02em; }
+  /* fonctionnement */
+  .idee h1 { font-weight:800; font-size:84px; letter-spacing:-0.04em; line-height:.95; margin-bottom:48px; }
+  .idee ol { list-style:none; margin:0; padding:0; display:grid; gap:18px; }
+  .idee li { background:var(--surface); padding:26px 32px; border-radius:14px; opacity:.38; }
+  .idee li.actif { background:var(--olive); opacity:1; }
+  .idee li b { display:block; font-size:44px; font-weight:800; letter-spacing:-0.02em; }
+  .idee li span { font-size:30px; color:var(--encre); }
+  /* entêtes des scènes de terminal : le terminal est posé par ffmpeg à y = 260 */
+  .terminal { padding-top:70px; }
+  .terminal h2 { font-weight:800; font-size:56px; letter-spacing:-0.03em; line-height:1; }
+  .terminal p { font-size:30px; color:var(--doux); margin-top:14px; }
+  .terminal .vitesse { position:absolute; top:72px; right:80px; font-weight:800; font-size:64px; color:var(--or); }
+  .terminal .ecran { position:absolute; left:40px; top:260px; width:1000px; height:720px; background:var(--code); border-radius:14px; }
+  #term-3a-fin .entree { position:absolute; left:40px; top:995px; width:1000px; text-align:center; font-size:96px; font-weight:700; color:var(--or); }
+  /* résultats */
+  #resultats .six { font-weight:800; font-size:300px; letter-spacing:-0.06em; line-height:.8; color:var(--or); }
+  #resultats .six-texte { font-size:44px; font-weight:600; margin:10px 0 40px; }
+  #resultats ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; font-size:31px; }
+  #resultats li { background:var(--surface); padding:16px 22px; border-radius:10px; }
+  #resultats li b { font-weight:800; margin-right:10px; }
+  #resultats .bas { margin-top:auto; font-size:34px; line-height:1.3; }
+  #resultats .bas b { color:var(--or); }
+  /* essai */
+  #essai h1 { font-weight:800; font-size:110px; letter-spacing:-0.04em; line-height:.95; }
+  #essai .pre { font-size:36px; color:var(--doux); margin:26px 0 40px; }
+  #essai pre { margin:0; background:var(--code); border-radius:14px; padding:30px 32px; font-size:27px; line-height:1.6; white-space:pre-wrap; }
+  #essai .note { margin-top:34px; font-size:32px; line-height:1.35; }
+  #essai .lien { margin-top:auto; font-weight:800; font-size:46px; color:var(--or); }
+  /* fin */
+  #fin { justify-content:center; padding-bottom:90px; }
+  #fin .mot { font-weight:800; font-size:170px; letter-spacing:-0.05em; line-height:.9; }
+  #fin .liens { margin-top:80px; font-size:44px; font-weight:600; line-height:1.5; }
+  #fin .liens span { color:var(--or); }
+</style></head><body>
+
+<section class="scene" id="titre">
+  <div class="mot">Proven</div>
+  <div class="bande"><img src="../site/img/muparser-ubsan.png" alt=""></div>
+  <div class="mot">or nothing.</div>
+</section>
+
+<section class="scene carte" id="carte-1"><div class="num">1</div><h1>The problem.</h1></section>
+<section class="scene carte" id="carte-2"><div class="num">2</div><h1>The idea.</h1></section>
+<section class="scene carte" id="carte-3"><div class="num">3</div><h1>A real run.</h1></section>
+<section class="scene carte" id="carte-4"><div class="num">4</div><h1>Results.</h1></section>
+<section class="scene carte" id="carte-5"><div class="num">5</div><h1>Try it.</h1></section>
+
+<section class="scene" id="alertes">
+  <h1>38 warnings.</h1>
+  <p class="qui">muparser 9e28c71 · cppcheck and clang-tidy, as reported by guadan</p>
+  <ul class="mono">
+    <li>bugprone-narrowing-conversions <b>×11</b></li>
+    <li>virtualCallInConstructor <b>×7</b></li>
+    <li>optin.cplusplus.VirtualCall <b>×7</b></li>
+    <li>bugprone-switch-missing-default-case <b>×3</b></li>
+    <li>shiftTooManyBitsSigned <b>×2</b></li>
+    <li>stlIfStrFind <b>×2</b></li>
+    <li>invalidPrintfArgType_sint <b>×1</b></li>
+    <li>funcArgOrderDifferent <b>×1</b></li>
+    <li>bugprone-integer-division <b>×1</b></li>
+    <li>bugprone-reserved-identifier <b>×1</b></li>
+    <li>bugprone-empty-catch <b>×1</b></li>
+    <li>bugprone-macro-parentheses <b>×1</b></li>
+  </ul>
+  <p class="zero">None on the line that breaks.</p>
+</section>
+
+<section class="scene idee" id="idee"><h1>Only execution decides.</h1>
+  <ol>
+    <li><b>Copy</b><span>Your repository, copied to a work folder. The original is never touched.</span></li>
+    <li><b>Configure, with network</b><span>CMake fetches dependencies. AddressSanitizer and UBSan are added.</span></li>
+    <li><b>Run, offline</b><span>Build, your tests, static analysis, fuzzing. No network, no secrets.</span></li>
+    <li><b>Report</b><span>Proven: seen at run time, with its command. Everything else: unproven.</span></li>
+  </ol>
+</section>
+
+<section class="scene terminal" id="term-3a">
+  <h2>A real run on muparser</h2><p>9e28c71 · harness written by the model</p>
+  <div class="vitesse">×5</div><div class="ecran"></div>
+</section>
+<section class="scene terminal" id="term-3a-fin">
+  <h2>A real run on muparser</h2><p>9e28c71 · harness written by the model</p>
+  <div class="vitesse">×5</div><div class="ecran"></div>
+  <div class="entree mono">0||5e55</div>
+</section>
+<section class="scene terminal" id="term-3b">
+  <h2>The report's command, replayed</h2><p>real time · same error, same line</p>
+  <div class="ecran"></div>
+</section>
+<section class="scene terminal" id="term-3c">
+  <h2>Fixed version, same harness</h2><p>muparser 430ce5c · fixed by its authors</p>
+  <div class="vitesse">×8</div><div class="ecran"></div>
+</section>
+
+<section class="scene" id="resultats">
+  <div class="six">6</div>
+  <p class="six-texte">real bugs proven, each with its command</p>
+  <ul>
+    <li><b>muparser</b>undefined behaviour, found by fuzzing</li>
+    <li><b>cpp-peglib</b>reference bound to a null pointer (UBSan)</li>
+    <li><b>yaml-cpp</b>infinite recursion (AddressSanitizer)</li>
+    <li><b>cpp-peglib</b>two logic bugs, proven by its tests</li>
+    <li><b>yaml-cpp</b>one logic bug, proven by its tests</li>
+  </ul>
+  <p class="bas"><b>3,768</b> static warnings kept aside as unproven.<br><b>No false proof</b> on the benchmark (BugsC++).</p>
+</section>
+
+<section class="scene" id="essai">
+  <h1>Try it on your project.</h1>
+  <p class="pre">Docker, on Linux or WSL.</p>
+<pre class="mono">git clone https://github.com/pierredamien21/guadan
+cd guadan
+docker build -t guadan-outils docker/
+python3 -m guadan analyse ./your-project</pre>
+  <p class="note">A free Groq key is optional: without it, everything works except the model.
+    Also runs as a GitHub Action.</p>
+  <p class="lien">github.com/pierredamien21/guadan</p>
+</section>
+
+<section class="scene" id="fin">
+  <div class="mot">Proven<br>or nothing.</div>
+  <div class="liens">github.com/<span>pierredamien21/guadan</span><br>pierredamien21.github.io/<span>guadan</span></div>
+</section>
+
+<script>
+  const id = new URLSearchParams(location.search).get("s") || "titre";
+  const [nom, etape] = id.split(":");          // idee:2 → scène « idee », ligne 2 active
+  document.getElementById(nom).classList.add("vue");
+  if (etape) document.querySelectorAll(`#${nom} li`)[+etape].classList.add("actif");
+</script>
+</body></html>
