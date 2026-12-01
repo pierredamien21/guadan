@@ -7,5 +7,6 @@ Licence : Pixabay Content License (gratuit, usage commercial, sans attribution).
 de redistribuer le morceau seul : le MP3 et le certificat de licence restent ici, hors de git
 (`.gitignore`). Seule la vidéo montée, qui l'incorpore, est publiée.
 
-Déposer ici : `musique.mp3` (le fichier téléchargé, renommé) et, si disponible, le certificat de
+Fichier : `megis-music-soft-corporate-piano-background-2-466500.mp3` (229,9 s, 256 kb/s, 48 kHz),
+déposé le 2026-12-01, avec, si disponible, le certificat de
 licence fourni par Pixabay.
