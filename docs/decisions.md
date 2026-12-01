@@ -180,3 +180,11 @@ elle remplace. Statuts : acceptée, remplacée par D-xx.
   `voices-v1.0.bin` (28 214 398 octets, sha256 `bca610b8…c29f1fbf7d`). Script `video/voix.py`,
   sortie WAV en flottant 32 bits.
 - **Conséquence** : « guadan » est prononcé /ɡwˈɑːdən/. Rien n'est installé hors de `~/kokoro`.
+
+## D-19 — Voix retenue : af_heart
+- **Date** : 2026-12-01 — **Statut** : acceptée ; précise D-18
+- **Pourquoi** : choisie à l'écoute de trois échantillons (af_heart, am_michael, am_fenrir).
+- **Choix** : `af_heart`, vitesse 1,0. « UBSan » est lu « U B San » (table `PRONONCIATION` de
+  `video/voix.py`) ; les sous-titres gardent « UBSan ».
+- **Conséquence** : à cette vitesse, le premier texte ne donnait que 100 s de voix pour 2 min 50 ; le
+  texte a été complété (contexte de muparser, entrée trouvée, prérequis, clé facultative) : 134 s.
