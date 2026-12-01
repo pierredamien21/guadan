@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Gabarit de l'image de partage (1200 x 627), rendu en site/img/partage.png par Edge sans interface :
+     msedge --headless=new --window-size=1200,627 --screenshot=site/img/partage.png outils/partage.html -->
+<html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 627px; overflow: hidden; background: #472913; color: #e4e0cf;
+    font-family: "Schibsted Grotesk", sans-serif; }
+  .cadre { box-sizing: border-box; height: 100%; padding: 64px 72px; display: grid; grid-template-rows: auto 1fr auto; }
+  .marque { font-weight: 600; font-size: 28px; }
+  .phrase { align-self: center; display: flex; align-items: center; gap: 28px; font-weight: 800; font-size: 104px;
+    letter-spacing: -0.05em; line-height: .88; }
+  .bande { flex: 1; height: 96px; border-radius: 14px; overflow: hidden; }
+  .bande img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
+  .pied { display: flex; justify-content: space-between; align-items: baseline; font-size: 26px; font-weight: 600; }
+  .pied span:last-child { color: #c79a3e; }
+</style></head><body><div class="cadre">
+  <div class="marque">guadan</div>
+  <div class="phrase"><span>Prouvé</span><span class="bande"><img src="../site/img/muparser-ubsan.png" alt=""></span><span>ou rien.</span></div>
+  <div class="pied"><span>Diagnostic prouvé de dépôts C/C++</span><span>pierredamien21.github.io/guadan</span></div>
+</div></body></html>
