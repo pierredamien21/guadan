@@ -23,27 +23,27 @@ details summary{cursor:pointer;color:var(--doux);font-weight:600}
 li{margin:6px 0}
 </style></head><body><main>
 <h1>Rapport guadan : debordement-tas</h1>
-<p class="meta">2026-11-24T18:48:45+00:00 · guadan 0.1.0 · image guadan-outils</p>
+<p class="meta">2026-12-01T15:12:45+00:00 · guadan 0.1.0 · image guadan-outils</p>
 <div class="chiffres"><div><b>1</b>constats prouvés</div>
 <div><b>1 / 2</b>tests échoués</div>
 <div><b>0</b>alertes non prouvées</div></div>
-<h2>Prouvé</h2><p class="meta">Observé à l'exécution, avec la commande pour le revoir.</p><article class='constat'><h3>heap-buffer-overflow dans copie(char const*)</h3><p class='meta'>sanitizer · texte.cpp:8 · test copie_longue</p><p>Pour le reproduire :</p><pre>docker run --rm -v /chemin/vers/travail:/travail -w /travail guadan-outils bash -c &#x27;ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 ctest --test-dir build -R &#x27;&quot;&#x27;&quot;&#x27;^copie_longue$&#x27;&quot;&#x27;&quot;&#x27; --output-on-failure&#x27;</pre><details><summary>Preuve observée</summary><pre>==8==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000057 at pc 0xb53be7851ddc bp 0xfffffff45920 sp 0xfffffff45110
+<h2>Prouvé</h2><p class="meta">Observé à l'exécution, avec la commande pour le revoir.</p><article class='constat'><h3>heap-buffer-overflow dans copie(char const*)</h3><p class='meta'>sanitizer · texte.cpp:8 · test copie_longue</p><p>Pour le reproduire :</p><pre>docker run --rm --ulimit=stack=67108864:67108864 -v /chemin/vers/travail:/travail -w /travail guadan-outils bash -c &#x27;ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 ctest --test-dir build -R &#x27;&quot;&#x27;&quot;&#x27;^copie_longue$&#x27;&quot;&#x27;&quot;&#x27; --output-on-failure&#x27;</pre><details><summary>Preuve observée</summary><pre>==8==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000057 at pc 0xb86093ce1ddc bp 0xffffce130000 sp 0xffffce12f7f0
 WRITE of size 24 at 0x503000000057 thread T0
-    #0 0xb53be7851dd8 in __asan_memcpy (/travail/build/test_texte+0xd1dd8) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
-    #1 0xb53be7894c7c in copie(char const*) /travail/src/texte.cpp:8:5
-    #2 0xb53be7893f00 in main /travail/src/test_texte.cpp:9:15
-    #3 0xf25cd97284c0  (/lib/aarch64-linux-gnu/libc.so.6+0x284c0) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
-    #4 0xf25cd9728594 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x28594) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
-    #5 0xb53be77b54ac in _start (/travail/build/test_texte+0x354ac) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
+    #0 0xb86093ce1dd8 in __asan_memcpy (/travail/build/test_texte+0xd1dd8) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
+    #1 0xb86093d24c7c in copie(char const*) /travail/src/texte.cpp:8:5
+    #2 0xb86093d23f00 in main /travail/src/test_texte.cpp:9:15
+    #3 0xf93110f384c0  (/lib/aarch64-linux-gnu/libc.so.6+0x284c0) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #4 0xf93110f38594 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x28594) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #5 0xb86093c454ac in _start (/travail/build/test_texte+0x354ac) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
 
 0x503000000057 is located 0 bytes after 23-byte region [0x503000000040,0x503000000057)
 allocated by thread T0 here:
-    #0 0xb53be7891aa8 in operator new[](unsigned long) (/travail/build/test_texte+0x111aa8) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
-    #1 0xb53be7894c00 in copie(char const*) /travail/src/texte.cpp:7:15
-    #2 0xb53be7893f00 in main /travail/src/test_texte.cpp:9:15
-    #3 0xf25cd97284c0  (/lib/aarch64-linux-gnu/libc.so.6+0x284c0) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
-    #4 0xf25cd9728594 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x28594) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
-    #5 0xb53be77b54ac in _start (/travail/build/test_texte+0x354ac) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
+    #0 0xb86093d21aa8 in operator new[](unsigned long) (/travail/build/test_texte+0x111aa8) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
+    #1 0xb86093d24c00 in copie(char const*) /travail/src/texte.cpp:7:15
+    #2 0xb86093d23f00 in main /travail/src/test_texte.cpp:9:15
+    #3 0xf93110f384c0  (/lib/aarch64-linux-gnu/libc.so.6+0x284c0) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #4 0xf93110f38594 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x28594) (BuildId: 345abad84f89835d724f49349b1a6b92c6ad4ba3)
+    #5 0xb86093c454ac in _start (/travail/build/test_texte+0x354ac) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow (/travail/build/test_texte+0xd1dd8) (BuildId: fe8da8e5673fceba51b754046ca05ceb66fb326b) in __asan_memcpy
 Shadow bytes around the buggy address:

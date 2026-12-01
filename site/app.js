@@ -105,7 +105,7 @@ let k = 0;
 if (!reduit && noms.length) setInterval(() => { noms[k].classList.remove("vif"); k = (k + 1) % noms.length; noms[k].classList.add("vif"); }, 2000);
 
 // moins d'animations demandé : la boucle reste sur son image d'attente
-if (reduit) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+if (reduit) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
 
 document.documentElement.classList.add("anim");
 const obs = new IntersectionObserver((entrees) => entrees.forEach((en) => {

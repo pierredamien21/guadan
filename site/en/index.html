@@ -154,7 +154,7 @@ cppcheck, clang-tidy                     38 alerts
     <li><b>yaml-cpp</b> <span>one logic bug, proven by the project's own tests</span></li>
   </ol>
   <figure class="rejeu entree">
-    <video src="../img/rejeu.mp4" poster="../img/rejeu.jpg" width="1158" height="430" autoplay muted loop playsinline
+    <video src="../img/rejeu.mp4" poster="../img/rejeu.jpg" width="1158" height="430" autoplay muted loop playsinline controls
       aria-label="Terminal: the reproduction command from the muparser report, run again, prints the same UBSan error in muParserBytecode.cpp line 159"></video>
     <figcaption>The command written in the report, run again as is: same error, same line. Real recording, not sped up.</figcaption>
   </figure>
@@ -187,7 +187,7 @@ cppcheck, clang-tidy                     38 alerts
   <div class="rangee">
     <div class="texte entree"><h3>Free from end to end.</h3>
       <p>Without a key, everything works except the LLM. With Groq's free tier, guadan writes its own
-        harnesses: here a stack overflow found in a parser by fuzzing.</p></div>
+        harnesses: here a stack overflow found in a parser after 7,499 runs.</p></div>
     <img class="r45 entree" src="../img/rapport-fuzzing.png" width="900" height="1125" loading="lazy"
       alt="guadan report for the parseur-fragile example: stack-buffer-overflow found by fuzzing">
   </div>
