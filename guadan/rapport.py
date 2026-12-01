@@ -62,20 +62,29 @@ def construire(depot: str, build, tests: list, alertes: list, reparations=(), fu
     }
 
 
+# Même palette que le site (tabac, os, ocre, olive). Police du système : un rapport local ne doit
+# rien télécharger à l'ouverture.
 STYLE = """
-:root{--fond:#fbfaf8;--texte:#1d1d1b;--doux:#5f5e5a;--trait:#e2dfd8;--prouve:#b42318;--carte:#fff;--code:#f3f1ec}
-@media (prefers-color-scheme:dark){:root{--fond:#161614;--texte:#ecebe6;--doux:#a3a19a;--trait:#33322e;--prouve:#f97066;--carte:#1f1f1c;--code:#26251f}}
-body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.2rem;margin:40px 0 12px}
-.meta{color:var(--doux);font-size:.9rem}
-.chiffres{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}
-.chiffres div{min-width:120px}.chiffres b{display:block;font-size:1.8rem}
-.constat{background:var(--carte);border:1px solid var(--trait);border-left:4px solid var(--prouve);border-radius:6px;padding:16px;margin:12px 0}
-.constat h3{margin:0 0 6px;font-size:1.05rem}
-pre{background:var(--code);padding:12px;border-radius:4px;overflow-x:auto;font-size:.82rem;white-space:pre}
-.tableau{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td{overflow-wrap:anywhere}td,th{border-bottom:1px solid var(--trait);padding:6px 8px;text-align:left;vertical-align:top}
-details summary{cursor:pointer;color:var(--doux)}
+:root{--fond:#f3efe2;--texte:#2b170a;--doux:#6b5340;--surface:#e6dfcb;--code:#ebe4d1;--prouve:#a8661c;--olive:#525e1b}
+@media (prefers-color-scheme:dark){:root{--fond:#472913;--texte:#e4e0cf;--doux:#c9b597;--surface:#55321a;--code:#2e1a0b;--prouve:#c79a3e;--olive:#8a9a3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(1.8rem,1.2rem + 2.4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 8px}
+h2{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin:48px 0 8px}
+.meta{color:var(--doux);font-size:.88rem;margin:0 0 12px}
+.chiffres{display:flex;gap:40px;flex-wrap:wrap;margin:32px 0 8px}
+.chiffres div{min-width:120px;font-weight:600}
+.chiffres b{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.constat{background:var(--surface);border-left:6px solid var(--prouve);padding:20px 22px;margin:14px 0}
+.constat h3{margin:0 0 6px;font-size:1.15rem;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px;overflow-x:auto;font-size:.82rem;line-height:1.45;white-space:pre;margin:8px 0}
+.tableau{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}
+td{overflow-wrap:anywhere}td,th{padding:10px 12px;text-align:left;vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}th{font-weight:800}
+td i{color:var(--doux)}
+details summary{cursor:pointer;color:var(--doux);font-weight:600}
+li{margin:6px 0}
 """
 
 

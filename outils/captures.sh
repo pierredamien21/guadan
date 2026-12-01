@@ -17,6 +17,9 @@ const q = new URLSearchParams(location.search), f = document.getElementById("f")
 f.style.width = (q.get("l") || 1200) + "px"; f.style.height = "6000px";
 f.onload = () => {
   f.contentDocument.querySelectorAll("details").forEach((d) => { d.open = true; });
+  // variante sombre du rapport (Edge sans interface s'affiche en clair)
+  const sombre = {"--fond":"#472913","--texte":"#e4e0cf","--doux":"#c9b597","--surface":"#55321a","--code":"#2e1a0b","--prouve":"#c79a3e","--olive":"#8a9a3a"};
+  for (const [k, v] of Object.entries(sombre)) f.contentDocument.documentElement.style.setProperty(k, v);
   const el = q.get("sel") && f.contentDocument.querySelector(q.get("sel"));
   const y = el ? el.getBoundingClientRect().top + Number(q.get("dy") || 0) : 0;
   f.style.marginTop = -y + "px";
